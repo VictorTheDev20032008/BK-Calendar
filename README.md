@@ -13,7 +13,7 @@
   </p>
 </div>
 
-> **🙌 Shoutout:** Dự án được thực hiện và chia sẻ cho cộng đồng sinh viên Bách Khoa bởi **Đặng Đình Phú — Ngành Kỹ thuật Robot (HCMUT)** 🤖💙
+> **🙌 Shoutout:** Dự án được thực hiện và chia sẻ cho cộng đồng sinh viên Bách Khoa bởi **Đặng Phú — Ngành Kỹ thuật Robot (HCMUT) & Frank Khang - Ngành Quản Lí Công Nghiệp (HCMUT)** 🤖💙
 
 ---
 
