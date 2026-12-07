@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BK Calendar — Sắp xếp Thời khóa biểu MyBK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/bk-calendar.svg" />
+  <link rel="icon" type="image/png" href="assets/bk-calendar.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/bk-calendar.svg" alt="BK Calendar" class="brand-icon" />
+      <div class="brand-text">
+        <span class="brand-title">BK Calendar</span>
+        <span class="brand-sub">Tự sắp xếp TKB từ bảng MyBK · Non-AI</span>
+      </div>
+    </div>
+
+    <div class="drafts-bar" id="draftsBar" title="Lưu nhiều phương án TKB để tự so sánh">
+      <!-- Render bởi app.js -->
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-primary" id="btnOpenImport">
+        <span>+ Nhập bảng MyBK</span>
+      </button>
+      <button type="button" class="btn btn-ghost-light" id="btnClearSelection" title="Bỏ chọn toàn bộ lớp trong TKB hiện tại">
+        Bỏ chọn hết
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Sidebar: Cột Môn học (Accordion mở rộng lớp) -->
+    <aside class="sidebar">
+      <div class="sidebar-controls">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm mã môn, mã lớp, phòng (VD: CC36, B6, Giải tích)..."
+          />
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-group" id="programFilterGroup" aria-label="Lọc theo hệ lớp">
+            <button type="button" class="pill active" data-prog="ALL">Tất cả</button>
+            <button type="button" class="pill" data-prog="CC">CC</button>
+            <button type="button" class="pill" data-prog="L">L</button>
+            <button type="button" class="pill" data-prog="A">A</button>
+          </div>
+          <div class="pill-group" id="campusFilterGroup" aria-label="Lọc theo cơ sở">
+            <button type="button" class="pill active" data-cs="ALL">Mọi CS</button>
+            <button type="button" class="pill" data-cs="1">CS 1</button>
+            <button type="button" class="pill" data-cs="2">CS 2</button>
+          </div>
+        </div>
+
+        <div class="filter-toggles">
+          <label class="chk-label">
+            <input type="checkbox" id="chkHideFull" />
+            <span>Ẩn lớp Full</span>
+          </label>
+          <label class="chk-label">
+            <input type="checkbox" id="chkHideConflict" />
+            <span>Ẩn lớp trùng giờ</span>
+          </label>
+          <div class="expand-actions">
+            <button type="button" class="link-btn" id="btnExpandAll">Mở hết</button>
+            <span class="sep">·</span>
+            <button type="button" class="link-btn" id="btnCollapseAll">Thu gọn</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-list" id="courseList">
+        <!-- Render bởi app.js -->
+      </div>
+    </aside>
+
+    <!-- Right Main Panel: TKB, Theo Tuần & Bảng mã ĐK -->
+    <section class="main-panel">
+      <!-- Stats & Tabs Bar -->
+      <div class="panel-toolbar">
+        <div class="stats-bar" id="statsBar">
+          <!-- Render bởi app.js -->
+        </div>
+
+        <div class="view-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="grid">📅 Lưới TKB</button>
+          <button type="button" class="tab-btn" data-tab="weeks">🗓️ Theo từng Tuần</button>
+          <button type="button" class="tab-btn" data-tab="summary">📋 Bảng mã ĐK</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Lưới Thời khóa biểu -->
+      <div class="tab-pane active" id="pane-grid">
+        <div class="week-strip-wrap">
+          <div class="week-strip-controls">
+            <span class="week-strip-label">Xem theo tuần:</span>
+            <button type="button" class="week-nav-btn" id="btnPrevWeek" title="Tuần trước">◀</button>
+            <div class="week-strip" id="weekStrip">
+              <!-- Render bởi app.js -->
+            </div>
+            <button type="button" class="week-nav-btn" id="btnNextWeek" title="Tuần kế tiếp">▶</button>
+          </div>
+          <span class="week-active-info" id="weekActiveInfo"></span>
+        </div>
+
+        <div class="grid-scroll">
+          <div class="tkb-grid" id="tkbGrid">
+            <!-- Render bởi app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Chi tiết theo từng tuần ("Tuần mấy học gì, thứ mấy") -->
+      <div class="tab-pane" id="pane-weeks">
+        <div class="weeks-toolbar">
+          <div class="weeks-toolbar-left">
+            <strong>Lịch học chi tiết từng tuần</strong>
+            <span class="muted"> — Bấm vào một tuần để nhảy sang lưới TKB của tuần đó</span>
+          </div>
+          <label class="chk-label">
+            <input type="checkbox" id="chkHideEmptyWeeks" />
+            <span>Ẩn tuần nghỉ (không có tiết)</span>
+          </label>
+        </div>
+        <div class="weeks-board" id="weeksBoard">
+          <!-- Render bởi app.js -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Bảng tổng hợp mã ĐK & Xuất -->
+      <div class="tab-pane" id="pane-summary">
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" id="btnCopyCodes">📋 Copy danh sách Mã MH – Mã lớp</button>
+          <button type="button" class="btn btn-outline" id="btnExportCsv">⬇ Xuất file CSV (Excel)</button>
+          <button type="button" class="btn btn-outline" id="btnPrint">🖨 In / Lưu PDF</button>
+        </div>
+        <div class="summary-table-wrap" id="summaryTableWrap">
+          <!-- Render bởi app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Nhập dữ liệu MyBK -->
+  <div class="modal-backdrop hidden" id="importModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="importModalTitle">Nhập dữ liệu từ bảng MyBK</h2>
+          <p class="modal-sub">
+            Trên trang ĐKMH MyBK, chỉ cần <strong>kéo chuột quét qua bảng môn học</strong> (hoặc bấm <code>Ctrl+A</code>) → <code>Ctrl+C</code> → dán <code>Ctrl+V</code> vào ô bên dưới.
+          </p>
+        </div>
+        <button type="button" class="icon-close" id="btnCloseImport" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="import-quick-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnPasteClipboard">📋 Dán từ Clipboard</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnLoadSample">✨ Nạp dữ liệu mẫu (7 môn HK này)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearTextarea">🗑 Xóa ô nhập</button>
+          <div class="import-mode">
+            <label><input type="radio" name="importMode" value="replace" checked /> Thay thế danh sách hiện tại</label>
+            <label><input type="radio" name="importMode" value="merge" /> Nối / cập nhật thêm môn</label>
+          </div>
+        </div>
+
+        <textarea
+          id="importTextarea"
+          class="import-textarea"
+          placeholder="Dán dữ liệu bảng MyBK (Ctrl+V) vào đây...&#10;Ví dụ:&#10;SK1003 - Kỹ năng quản lý bản thân&#10;A01    19/30    V    A01 ...&#10;Thứ 2    - 2 3 4 - ...    C5-302    1    123--67-----------------------"
+        ></textarea>
+
+        <div class="import-preview-bar" id="importPreviewBar">
+          Chờ dán dữ liệu để nhận diện tự động...
+        </div>
+
+        <details class="devtools-tip">
+          <summary>Mẹo: Quét cực nhanh cả trang MyBK bằng 1 dòng lệnh (nếu bảng quá dài)</summary>
+          <p>Mở trang MyBK → nhấn <code>F12</code> → tab <strong>Console</strong> → dán dòng này và nhấn <code>Enter</code>, dữ liệu sẽ tự copy vào Clipboard:</p>
+          <div class="snippet-row">
+            <code id="mybkSnippetCode">copy(document.body.innerText)</code>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopySnippet">Copy lệnh</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-credit">BK Calendar — thực hiện bởi <strong>Đặng Đình Phú</strong> (Kỹ thuật Robot, HCMUT)</span>
+        <button type="button" class="btn btn-outline" id="btnCancelImport">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btnApplyImport">Nạp vào TKB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Scripts (thường, không dùng type="module" để chạy mượt trực tiếp trên file:///) -->
+  <script src="parser.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

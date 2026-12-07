@@ -1,0 +1,5 @@
+.app-profile/
+*.lnk
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="24" y="34" width="208" height="202" rx="30" ry="30"/>
+    </clipPath>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Calendar Card -->
+  <g filter="url(#softShadow)">
+    <g clip-path="url(#cardClip)">
+      <rect x="24" y="34" width="208" height="202" fill="#FFFFFF"/>
+      <rect x="24" y="34" width="208" height="62" fill="#0B4EA2"/>
+    </g>
+    <rect x="24" y="34" width="208" height="202" rx="30" ry="30" fill="none" stroke="#CBD5E1" stroke-width="5"/>
+  </g>
+
+  <!-- Calendar Rings -->
+  <rect x="72" y="14" width="22" height="44" rx="11" fill="#FFFFFF" stroke="#083A7A" stroke-width="5"/>
+  <rect x="162" y="14" width="22" height="44" rx="11" fill="#FFFFFF" stroke="#083A7A" stroke-width="5"/>
+
+  <!-- Big BK Label -->
+  <text x="128" y="168"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="'Segoe UI', Arial, Helvetica, sans-serif"
+        font-weight="800"
+        font-size="94"
+        letter-spacing="-2"
+        fill="#0B4EA2">BK</text>
+</svg>
